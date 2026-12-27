@@ -1,0 +1,12 @@
+**
+!app/
+!app/*.py
+!migrations/
+!migrations/env.py
+!migrations/script.py.mako
+!migrations/versions/
+!migrations/versions/*.py
+!alembic.ini
+!requirements*.txt
+!tests/
+!tests/*.py

@@ -1,0 +1,86 @@
+name: it-service-desk-dev
+
+x-python: &python
+  build:
+    context: backend
+    target: api
+  networks: [internal]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on:
+    db:
+      condition: service_healthy
+
+x-owner: &owner
+  DB_USER: postgres
+  DB_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+  DB_NAME: ${DB_NAME:-service_desk}
+
+services:
+  db:
+    image: postgres:16.16-alpine
+    networks: [internal]
+    environment:
+      POSTGRES_DB: ${DB_NAME:-service_desk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD}
+      API_DB_PASSWORD: ${API_DB_PASSWORD:?Defina API_DB_PASSWORD}
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/01-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U postgres -d "$$POSTGRES_DB"']
+      interval: 3s
+      timeout: 4s
+      retries: 30
+  migrate:
+    <<: *python
+    environment: *owner
+    entrypoint: ["python", "-m", "alembic"]
+    command: ["upgrade", "head"]
+  api:
+    <<: *python
+    networks: [internal, web]
+    read_only: true
+    environment:
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
+      DB_NAME: ${DB_NAME:-service_desk}
+      DB_USER: desk_api
+      DB_PASSWORD: ${API_DB_PASSWORD:?Defina API_DB_PASSWORD}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports: ["127.0.0.1:8010:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 4s
+      timeout: 5s
+      retries: 15
+  frontend:
+    build: frontend
+    networks: [web]
+    ports: ["127.0.0.1:5175:8080"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 4s
+      timeout: 5s
+      retries: 15
+  tests:
+    <<: *python
+    profiles: [test]
+    build:
+      context: backend
+      target: tests
+    environment:
+      <<: *owner
+      API_ENV: test
+      JWT_SECRET: ${JWT_SECRET:?Defina JWT_SECRET}
+
+networks:
+  internal:
+    internal: true
+  web: {}
+volumes:
+  data: {}

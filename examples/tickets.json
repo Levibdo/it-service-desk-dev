@@ -1,0 +1,249 @@
+{
+  "as_of": "2026-03-02T12:00:00Z",
+  "users": [
+    {
+      "id": 1,
+      "name": "Conta de teste 1",
+      "role": "requester",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Conta de teste 2",
+      "role": "requester",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Conta de teste 3",
+      "role": "technician",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "Conta de teste 4",
+      "role": "technician",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "Conta de teste 5",
+      "role": "admin",
+      "active": true
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Acesso",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "Rede",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "Equipamento",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "Software",
+      "active": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": 101,
+      "title": "Rede indisponível",
+      "description": "Todos os terminais da sala virtual estão sem conexão.",
+      "category_id": 2,
+      "priority": "P1",
+      "events": [
+        {
+          "action": "create",
+          "actor_id": 1,
+          "at": "2026-03-02T09:00:00Z"
+        },
+        {
+          "action": "triage",
+          "actor_id": 5,
+          "at": "2026-03-02T09:02:00Z",
+          "reason": "Interrupção coletiva confirmada"
+        },
+        {
+          "action": "assign",
+          "actor_id": 5,
+          "at": "2026-03-02T09:05:00Z",
+          "reason": "Encaminhar para redes",
+          "technician_id": 3
+        },
+        {
+          "action": "start",
+          "actor_id": 3,
+          "at": "2026-03-02T09:15:00Z",
+          "reason": "Iniciada análise do enlace"
+        },
+        {
+          "action": "resolve",
+          "actor_id": 3,
+          "at": "2026-03-02T11:00:00Z",
+          "reason": "Enlace virtual restaurado"
+        },
+        {
+          "action": "close",
+          "actor_id": 1,
+          "at": "2026-03-02T11:30:00Z",
+          "reason": "Conexão normalizada"
+        }
+      ],
+      "expected": {
+        "status": "closed",
+        "response_sla": "met",
+        "resolution_sla": "met"
+      }
+    },
+    {
+      "id": 102,
+      "title": "Acesso bloqueado",
+      "description": "O terminal de testes não permite iniciar a sessão.",
+      "category_id": 1,
+      "priority": "P2",
+      "events": [
+        {
+          "action": "create",
+          "actor_id": 2,
+          "at": "2026-03-02T03:00:00Z"
+        },
+        {
+          "action": "triage",
+          "actor_id": 5,
+          "at": "2026-03-02T03:05:00Z",
+          "reason": "Bloqueio sem alternativa"
+        },
+        {
+          "action": "assign",
+          "actor_id": 5,
+          "at": "2026-03-02T03:10:00Z",
+          "reason": "Revisar permissões",
+          "technician_id": 4
+        },
+        {
+          "action": "start",
+          "actor_id": 4,
+          "at": "2026-03-02T04:01:00Z",
+          "reason": "Verificando o perfil de teste"
+        },
+        {
+          "action": "resolve",
+          "actor_id": 4,
+          "at": "2026-03-02T11:01:00Z",
+          "reason": "Perfil restaurado"
+        }
+      ],
+      "expected": {
+        "status": "resolved",
+        "response_sla": "late",
+        "resolution_sla": "late"
+      }
+    },
+    {
+      "id": 103,
+      "title": "Teclado intermitente",
+      "description": "Uso de teclado reserva até a troca.",
+      "category_id": 3,
+      "priority": "P3",
+      "events": [
+        {
+          "action": "create",
+          "actor_id": 1,
+          "at": "2026-03-02T07:00:00Z"
+        },
+        {
+          "action": "triage",
+          "actor_id": 5,
+          "at": "2026-03-02T07:30:00Z",
+          "reason": "Alternativa disponível"
+        },
+        {
+          "action": "assign",
+          "actor_id": 5,
+          "at": "2026-03-02T07:40:00Z",
+          "reason": "Avaliar periférico",
+          "technician_id": 3
+        }
+      ],
+      "expected": {
+        "status": "assigned",
+        "response_sla": "overdue",
+        "resolution_sla": "pending"
+      }
+    },
+    {
+      "id": 104,
+      "title": "Dúvida sobre editor",
+      "description": "Como ajustar o tema do editor fictício?",
+      "category_id": 4,
+      "priority": "P4",
+      "events": [
+        {
+          "action": "create",
+          "actor_id": 2,
+          "at": "2026-03-01T03:00:00Z"
+        },
+        {
+          "action": "triage",
+          "actor_id": 5,
+          "at": "2026-03-01T03:10:00Z",
+          "reason": "Orientação sem bloqueio"
+        },
+        {
+          "action": "assign",
+          "actor_id": 5,
+          "at": "2026-03-01T03:30:00Z",
+          "reason": "Orientar sobre o editor",
+          "technician_id": 3
+        },
+        {
+          "action": "start",
+          "actor_id": 3,
+          "at": "2026-03-01T04:00:00Z",
+          "reason": "Conferindo opções de tema"
+        },
+        {
+          "action": "reassign",
+          "actor_id": 5,
+          "at": "2026-03-02T08:00:00Z",
+          "reason": "Transferência de turno",
+          "technician_id": 4
+        }
+      ],
+      "expected": {
+        "status": "in_progress",
+        "response_sla": "met",
+        "resolution_sla": "pending"
+      }
+    },
+    {
+      "id": 105,
+      "title": "Falha geral de conexão",
+      "description": "A rede do laboratório fictício parou.",
+      "category_id": 2,
+      "priority": "P1",
+      "events": [
+        {
+          "action": "create",
+          "actor_id": 1,
+          "at": "2026-03-02T11:45:00Z"
+        }
+      ],
+      "expected": {
+        "status": "open",
+        "response_sla": "pending",
+        "resolution_sla": "pending"
+      }
+    }
+  ]
+}

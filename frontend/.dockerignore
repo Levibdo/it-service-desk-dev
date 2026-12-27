@@ -1,0 +1,10 @@
+**
+!package*.json
+!tsconfig.json
+!index.html
+!src/
+!src/*.ts
+!src/*.tsx
+!src/*.css
+!default.conf
+!presentation.test.mjs
